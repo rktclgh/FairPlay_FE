@@ -327,15 +327,6 @@ class EventApi {
   // 비밀번호 변경 - 세션 기반으로 수정
   async changePassword(request: PasswordChangeRequest): Promise<boolean> {
     try {
-      console.log("비밀번호 변경 API 호출:", {
-        url: "/api/users/mypage/password",
-        method: "PUT",
-        body: {
-          currentPassword: request.currentPassword,
-          newPassword: request.newPassword,
-        },
-      });
-
       const response = await fetch("/api/users/mypage/password", {
         method: "PUT",
         headers: {
@@ -357,28 +348,6 @@ class EventApi {
           errorMessage = errorData.message || errorMessage;
         } catch (parseError) {
           console.error("에러 응답 파싱 실패:", parseError);
-
-          // 백엔드 API가 준비되지 않은 경우 mock 처리
-          if (response.status === 403 || response.status === 404) {
-            console.warn("백엔드 API가 준비되지 않음, mock 처리로 진행");
-            return new Promise((resolve) => {
-              setTimeout(() => {
-                // 실제로는 서버에서 검증하지만, 여기서는 mock으로 처리
-                const isValidOldPassword = request.currentPassword.length >= 6; // 간단한 검증
-                const isValidNewPassword = request.newPassword.length >= 8;
-
-                if (isValidOldPassword && isValidNewPassword) {
-                  console.log("Mock 비밀번호 변경 성공");
-                  resolve(true);
-                } else {
-                  console.log(
-                    "Mock 비밀번호 변경 실패: 유효하지 않은 비밀번호"
-                  );
-                  resolve(false);
-                }
-              }, 1000);
-            });
-          }
         }
         throw new Error(errorMessage);
       }
