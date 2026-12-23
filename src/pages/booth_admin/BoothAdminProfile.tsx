@@ -44,7 +44,7 @@ export const BoothAdminProfile = () => {
         phone: "",
         name: "",
         nickname: "",
-        role: ""
+        role: "COMMON"
     });
 
     // 로딩 상태

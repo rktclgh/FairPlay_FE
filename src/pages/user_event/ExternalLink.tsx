@@ -1,6 +1,4 @@
 import React from "react";
-import { useParams } from "react-router-dom";
-import {eventAPI} from "../../services/event";
 import { getLogoByUrl } from "../../utils/linkLogo";
 
 interface ExternalLinkProps {
@@ -12,9 +10,7 @@ interface ExternalLinkProps {
 }
 
 export const ExternalLink = ({ isOpen, onClose, title, externalLinks }: ExternalLinkProps) => {
-  const { eventId } = useParams();
-
-  const linksToDisplay = [];
+  const linksToDisplay: { id: string; name: string; url: string; description: string; logo: ReturnType<typeof getLogoByUrl> }[] = [];
   if (externalLinks && externalLinks.length > 0) {
     externalLinks.forEach((link, index) => {
       linksToDisplay.push({

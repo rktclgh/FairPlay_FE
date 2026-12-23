@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { TopNav } from "../../components/TopNav";
 import { HostSideNav } from "../../components/HostSideNav";
 import { useParams, useNavigate } from "react-router-dom";
-import { getBoothDetails, updateBooth, deleteBooth, updateBoothAdminInfo } from "../../api/boothApi";
+import { getBoothDetails, updateBooth, deleteBooth } from "../../api/boothApi";
 import type {BoothDetailResponse, BoothUpdateRequest, BoothAdminRequest} from "../../types/booth";
 import { useFileUpload } from "../../hooks/useFileUpload";
 import ReactQuill from 'react-quill';
@@ -55,7 +55,7 @@ const BoothParticipantDetail = () => {
     const [detail, setDetail] = useState<BoothDetailResponse | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
-    const [editing, setEditing] = useState(false);
+    const [editing] = useState(false);
     const [editingLocation, setEditingLocation] = useState(false);
     const [updating, setUpdating] = useState(false);
 
@@ -99,45 +99,6 @@ const BoothParticipantDetail = () => {
                 });
         }
     }, [eventId, boothId]);
-
-    // 부스 정보 업데이트
-    const handleUpdateBooth = async () => {
-        if (!eventId || !boothId || !detail) return;
-
-        setUpdating(true);
-        try {
-            const updatedBooth = await updateBooth(Number(eventId), Number(boothId), editData);
-            setDetail(updatedBooth);
-            setEditing(false);
-            alert('부스 정보가 성공적으로 업데이트되었습니다.');
-        } catch (err) {
-            console.error(err);
-            alert('부스 정보 업데이트에 실패했습니다.');
-        } finally {
-            setUpdating(false);
-        }
-    };
-
-    // 관리자 정보 업데이트
-    const handleUpdateAdmin = async () => {
-        if (!eventId || !boothId) return;
-
-        setUpdating(true);
-        try {
-            await updateBoothAdminInfo(Number(eventId), Number(boothId), adminData);
-
-            // 업데이트된 정보로 상세 정보 다시 로드
-            const updatedDetail = await getBoothDetails(Number(eventId), Number(boothId));
-            setDetail(updatedDetail);
-
-            alert('관리자 정보가 성공적으로 업데이트되었습니다.');
-        } catch (err) {
-            console.error(err);
-            alert('관리자 정보 업데이트에 실패했습니다.');
-        } finally {
-            setUpdating(false);
-        }
-    };
 
     // 부스 위치 업데이트
     const handleUpdateLocation = async () => {

@@ -48,7 +48,7 @@ export const MyPageInfo = () => {
         phone: "",
         name: "",
         nickname: "",
-        role: ""
+        role: "COMMON"
     });
 
     // 로딩 상태

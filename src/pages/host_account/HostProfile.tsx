@@ -45,7 +45,7 @@ export const HostProfile = () => {
         phone: "",
         name: "",
         nickname: "",
-        role: ""
+        role: "COMMON"
     });
 
     // 로딩 상태
@@ -336,8 +336,7 @@ export const HostProfile = () => {
                     </div>
 
                     <p className="absolute top-[323px] left-0 [font-family:'Roboto-Regular',Helvetica] font-normal text-black text-base leading-[54px] tracking-[0] whitespace-nowrap">
-                        {userInfo.role === 'HOST' ? '행사 관리자' :
-                            userInfo.role === 'EVENT_MANAGER' ? '행사 관리자' : userInfo.role}
+                        {userInfo.role === 'EVENT_MANAGER' ? '행사 관리자' : userInfo.role}
                     </p>
 
                     <div className="w-[947px] h-[79px] top-[302px] border-b [border-bottom-style:solid] border-[#0000001a] absolute left-0" />
