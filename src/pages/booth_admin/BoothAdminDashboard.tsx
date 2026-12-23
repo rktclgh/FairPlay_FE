@@ -5,6 +5,7 @@ import {toast} from 'react-toastify';
 import paymentService from '../../services/paymentService';
 import {BoothAdminSideNav} from "../../components/BoothAdminSideNav";
 import {QrCode, Plus, Users, Clock, Edit} from 'lucide-react';
+import { sanitizeHtml } from "../../utils/sanitizeHtml";
 
 interface BoothExternalLink {
     displayText: string;
@@ -86,7 +87,7 @@ const BoothAdminDashboard: React.FC = () => {
         navigate('/booth-admin/experience-reserver-management');
     };
 
-    const handleEditBooth = (boothId: number) => {
+    const handleEditBooth = () => {
         navigate('/booth-admin/info-management');
     };
 
@@ -223,10 +224,6 @@ const BoothAdminDashboard: React.FC = () => {
         } finally {
             setPaymentLoading(null);
         }
-    };
-
-    const canAccessOtherFeatures = (booth: BoothData) => {
-        return booth.paymentStatusCode === 'PAID' && booth.statusCode === 'APPROVED';
     };
 
     if (loading) {
@@ -387,7 +384,7 @@ const BoothAdminDashboard: React.FC = () => {
                                                         <label className="block text-sm font-medium text-gray-500 mb-2">부스 설명</label>
                                                         <div 
                                                             className="text-gray-900 prose prose-sm max-w-none"
-                                                            dangerouslySetInnerHTML={{ __html: booth.boothDescription }}
+                                                            dangerouslySetInnerHTML={{ __html: sanitizeHtml(booth.boothDescription) }}
                                                         />
                                                     </div>
                                                 )}
@@ -485,7 +482,7 @@ const BoothAdminDashboard: React.FC = () => {
                                                 <h3 className="text-lg font-semibold text-gray-900 mb-4">빠른 액션</h3>
                                                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                                                     <button
-                                                        onClick={() => handleEditBooth(booth.boothId)}
+                                                        onClick={() => handleEditBooth()}
                                                         className="flex items-center justify-center p-4 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
                                                     >
                                                         <Edit className="w-6 h-6 text-orange-600 mr-2" />

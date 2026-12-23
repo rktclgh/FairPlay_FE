@@ -17,6 +17,8 @@ interface BoothCancelInfo {
   cancelReason?: string;
 }
 
+const INVALID_LINK_MESSAGE = '유효하지 않거나 만료된 취소 링크입니다. 행사 담당자에게 문의해주세요.';
+
 const BoothCancelPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -25,9 +27,9 @@ const BoothCancelPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [cancelling, setCancelling] = useState(false);
   const [cancelReason, setCancelReason] = useState('');
-  const [contactEmail, setContactEmail] = useState('');
 
   const applicationId = searchParams.get('applicationId');
+  const token = searchParams.get('token');
 
   useEffect(() => {
     if (!applicationId) {
@@ -35,21 +37,25 @@ const BoothCancelPage: React.FC = () => {
       setLoading(false);
       return;
     }
+    if (!token) {
+      setError(INVALID_LINK_MESSAGE);
+      setLoading(false);
+      return;
+    }
 
     fetchCancelInfo();
-  }, [applicationId]);
+  }, [applicationId, token]);
 
   const fetchCancelInfo = async () => {
     try {
-      const response = await fetch(`${import.meta.env.VITE_BACKEND_BASE_URL}/api/booths/cancel/${applicationId}`);
+      const response = await fetch(`${import.meta.env.VITE_BACKEND_BASE_URL}/api/booths/cancel/${applicationId}?token=${encodeURIComponent(token ?? '')}`);
       
       if (!response.ok) {
-        throw new Error('취소 정보를 불러올 수 없습니다.');
+        throw new Error(response.status === 403 ? INVALID_LINK_MESSAGE : '취소 정보를 불러올 수 없습니다.');
       }
 
       const data = await response.json();
       setCancelInfo(data);
-      setContactEmail(data.contactEmail);
     } catch (err) {
       console.error('Cancel info fetch error:', err);
       setError(err instanceof Error ? err.message : '취소 정보를 불러오는 중 오류가 발생했습니다.');
@@ -66,11 +72,6 @@ const BoothCancelPage: React.FC = () => {
       return;
     }
 
-    if (!contactEmail.trim()) {
-      toast.error('연락처 이메일을 입력해주세요.');
-      return;
-    }
-
     setCancelling(true);
 
     try {
@@ -81,7 +82,7 @@ const BoothCancelPage: React.FC = () => {
         },
         body: JSON.stringify({
           cancelReason: cancelReason.trim(),
-          contactEmail: contactEmail.trim()
+          token
         }),
       });
 
@@ -229,18 +230,8 @@ const BoothCancelPage: React.FC = () => {
             
             <div className="space-y-4">
               <div>
-                <label htmlFor="contactEmail" className="block text-sm font-medium text-gray-700 mb-2">
-                  연락처 이메일 *
-                </label>
-                <input
-                  type="email"
-                  id="contactEmail"
-                  value={contactEmail}
-                  onChange={(e) => setContactEmail(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  placeholder="연락처 이메일을 입력해주세요"
-                  required
-                />
+                <div className="block text-sm font-medium text-gray-700 mb-2">연락처 이메일</div>
+                <div className="text-gray-900">{cancelInfo.contactEmail}</div>
               </div>
               
               <div>

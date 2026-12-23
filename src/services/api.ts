@@ -200,7 +200,7 @@ class EventApi {
     phone: "010-0000-0000",
     name: "사용자",
     nickname: "사용자닉네임",
-    role: "USER",
+    role: "COMMON",
   };
 
   async getHotPicks(): Promise<HotPick[]> {
@@ -288,34 +288,6 @@ class EventApi {
           // 백엔드 API 실패 시 기본 mock 데이터 사용
           console.warn("백엔드 API 실패, 기본 mock 데이터 사용");
           resolve(this.mockUserInfo);
-
-          if (false) {
-            // 기존 localStorage 로직 비활성화
-            // 이메일만 있는 경우 (카카오 로그인 등)
-            const userData: UserInfo = {
-              userId: 1,
-              email: loginEmail,
-              phone: "010-0000-0000",
-              name: "사용자",
-              nickname: "사용자",
-              role: "COMMON",
-            };
-            console.log("이메일 기반 사용자 데이터:", userData);
-            resolve(userData);
-          } else {
-            // 저장된 정보가 없는 경우에만 기본 mock 데이터 사용
-            console.warn("로그인 정보가 저장되지 않음, 기본 mock 데이터 사용");
-            const mockUserData: UserInfo = {
-              userId: 1,
-              email: "user@fairplay.com",
-              phone: "010-1234-5678",
-              name: "페어플레이 사용자",
-              nickname: "페어플레이 사용자",
-              role: "COMMON",
-            };
-            console.log("Mock 사용자 데이터:", mockUserData);
-            resolve(mockUserData);
-          }
         } catch (error) {
           console.error("사용자 정보 조회 중 오류:", error);
           reject(error);
@@ -327,15 +299,6 @@ class EventApi {
   // 비밀번호 변경 - 세션 기반으로 수정
   async changePassword(request: PasswordChangeRequest): Promise<boolean> {
     try {
-      console.log("비밀번호 변경 API 호출:", {
-        url: "/api/users/mypage/password",
-        method: "PUT",
-        body: {
-          currentPassword: request.currentPassword,
-          newPassword: request.newPassword,
-        },
-      });
-
       const response = await fetch("/api/users/mypage/password", {
         method: "PUT",
         headers: {
@@ -357,28 +320,6 @@ class EventApi {
           errorMessage = errorData.message || errorMessage;
         } catch (parseError) {
           console.error("에러 응답 파싱 실패:", parseError);
-
-          // 백엔드 API가 준비되지 않은 경우 mock 처리
-          if (response.status === 403 || response.status === 404) {
-            console.warn("백엔드 API가 준비되지 않음, mock 처리로 진행");
-            return new Promise((resolve) => {
-              setTimeout(() => {
-                // 실제로는 서버에서 검증하지만, 여기서는 mock으로 처리
-                const isValidOldPassword = request.currentPassword.length >= 6; // 간단한 검증
-                const isValidNewPassword = request.newPassword.length >= 8;
-
-                if (isValidOldPassword && isValidNewPassword) {
-                  console.log("Mock 비밀번호 변경 성공");
-                  resolve(true);
-                } else {
-                  console.log(
-                    "Mock 비밀번호 변경 실패: 유효하지 않은 비밀번호"
-                  );
-                  resolve(false);
-                }
-              }, 1000);
-            });
-          }
         }
         throw new Error(errorMessage);
       }
@@ -469,45 +410,6 @@ class EventApi {
     } catch (error) {
       console.error("여러 알림 삭제 실패:", error);
       return false;
-    }
-  }
-
-  // 참여자 토큰 검증
-  async validateParticipantToken(
-    token: string,
-    eventName: string
-  ): Promise<any> {
-    // Mock 처리로 변경 (실제 API가 준비되지 않았으므로)
-    console.warn("백엔드 API가 준비되지 않음, mock 처리로 진행");
-
-    // Mock 시나리오: 토큰에 따라 다른 응답
-    if (token === "expired") {
-      throw {
-        response: {
-          status: 401,
-          data: { message: "만료된 링크" },
-        },
-      };
-    } else if (token === "full") {
-      throw {
-        response: {
-          status: 410,
-          data: { message: "이미 모든 참석자의 정보가 제출되었습니다." },
-        },
-      };
-    } else if (token === "invalid") {
-      throw {
-        response: {
-          status: 400,
-          data: { message: "유효하지 않은 링크입니다." },
-        },
-      };
-    } else {
-      // 유효한 토큰인 경우 성공 응답
-      return {
-        success: true,
-        message: "토큰 검증 성공",
-      };
     }
   }
 }

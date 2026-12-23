@@ -44,7 +44,7 @@ export const AdminProfile = () => {
         phone: "",
         name: "",
         nickname: "",
-        role: ""
+        role: "COMMON"
     });
 
     // 로딩 상태
@@ -130,7 +130,9 @@ export const AdminProfile = () => {
                 setShowPasswordChange(false);
                 setOldPassword("");
                 setNewPassword("");
-                alert("비밀번호가 성공적으로 변경되었습니다.");
+                alert("비밀번호가 성공적으로 변경되었습니다. 다시 로그인해 주세요.");
+                // 서버가 모든 세션을 폐기하므로 새로 로그인해야 한다.
+                window.location.href = "/login";
             } else {
                 setPasswordError("이전 비밀번호가 올바르지 않습니다.");
             }
@@ -334,8 +336,8 @@ export const AdminProfile = () => {
 
                     <p className="absolute top-[323px] left-0 [font-family:'Roboto-Regular',Helvetica] font-normal text-black text-base leading-[54px] tracking-[0] whitespace-nowrap">
                         {userInfo.role === 'ADMIN' ? '전체 관리자' : 
-                         userInfo.role === 'HOST' ? '행사 관리자' : 
-                         userInfo.role === 'BOOTH_ADMIN' ? '부스 관리자' : userInfo.role}
+                         userInfo.role === 'EVENT_MANAGER' ? '행사 관리자' : 
+                         userInfo.role === 'BOOTH_MANAGER' ? '부스 관리자' : userInfo.role}
                     </p>
 
                     <div className="w-[947px] h-[79px] top-[302px] border-b [border-bottom-style:solid] border-[#0000001a] absolute left-0" />

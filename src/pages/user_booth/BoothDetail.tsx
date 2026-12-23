@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { getBoothDetails } from '../../api/boothApi';
 import { Booth } from '../../types/booth';
 import { useScrollToTop } from '../../hooks/useScrollToTop';
+import { sanitizeHtml } from "../../utils/sanitizeHtml";
 
 const BoothDetail: React.FC = () => {
     useScrollToTop();
@@ -37,7 +38,7 @@ const BoothDetail: React.FC = () => {
             <div
                 className="prose prose-sm max-w-none"
                 style={{ fontSize: '1.1rem', color: '#555', borderLeft: '4px solid #007bff', paddingLeft: '1rem', margin: '1.5rem 0' }}
-                dangerouslySetInnerHTML={{ __html: booth.boothDescription }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(booth.boothDescription) }}
             />
 
             <h2>부스 정보</h2>

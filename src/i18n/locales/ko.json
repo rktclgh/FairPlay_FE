@@ -384,7 +384,7 @@
       "validation": {
         "allFieldsRequired": "모든 필드를 입력해주세요.",
         "passwordMinLength": "새 비밀번호는 8자 이상이어야 합니다.",
-        "passwordChangeSuccess": "비밀번호가 성공적으로 변경되었습니다.",
+        "passwordChangeSuccess": "비밀번호가 성공적으로 변경되었습니다. 다시 로그인해 주세요.",
         "incorrectOldPassword": "이전 비밀번호가 올바르지 않습니다.",
         "passwordChangeError": "비밀번호 변경 중 오류가 발생했습니다."
       },

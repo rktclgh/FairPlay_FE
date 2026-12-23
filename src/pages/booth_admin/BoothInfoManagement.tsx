@@ -4,8 +4,10 @@ import { BoothAdminSideNav } from "../../components/BoothAdminSideNav";
 import { toast } from 'react-toastify';
 import { Edit3, Save, X } from 'lucide-react';
 import { useFileUpload } from '../../hooks/useFileUpload';
+import type { FileUploadDto } from '../../services/types/eventType';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
+import { sanitizeHtml } from "../../utils/sanitizeHtml";
 
 interface BoothInfo {
     boothId: number;
@@ -37,7 +39,7 @@ interface BoothUpdateData {
     endDate?: string;
     location?: string;
     boothExternalLinks?: BoothExternalLink[];
-    tempFiles?: any[];
+    tempFiles?: FileUploadDto[];
 }
 
 interface BoothExternalLink {
@@ -76,8 +78,6 @@ const BoothInfoManagement: React.FC = () => {
     // 배너 파일 제거 핸들러
     const handleBannerFileRemove = () => {
         removeFile('banner');
-        setBannerFile(null);
-        setBannerPreview(null);
     };
 
     // 이미지 삽입
@@ -92,7 +92,7 @@ const BoothInfoManagement: React.FC = () => {
     // 서버 업로드 → CDN URL
     const uploadEditorImageAndGetUrl = async (file: File) => {
         try {
-            const uploaded: any = await uploadFile(file, "editor_image");
+            const uploaded = await uploadFile(file, "editor_image");
             return uploaded?.url || null;
         } catch (error) {
             console.error("이미지 업로드 실패:", error);
@@ -145,8 +145,6 @@ const BoothInfoManagement: React.FC = () => {
         contactNumber: '',
         contactEmail: ''
     });
-    const [bannerFile, setBannerFile] = useState<File | null>(null);
-    const [bannerPreview, setBannerPreview] = useState<string | null>(null);
 
     useEffect(() => {
         fetchBoothInfo();
@@ -173,11 +171,11 @@ const BoothInfoManagement: React.FC = () => {
             
             // 승인되고 결제완료된 부스들만 필터링해서 상세 정보 조회
             const approvedBooths = applications
-                .filter((app: any) =>
+                .filter((app: BoothInfo) =>
                 app.statusCode === 'APPROVED' && app.paymentStatusCode === 'PAID'
             );
 
-            const boothInfoPromises = approvedBooths.map(async (app: any) => {
+            const boothInfoPromises = approvedBooths.map(async (app: BoothInfo) => {
                 try {
                     return {
                         boothId: app.boothId,
@@ -217,42 +215,11 @@ const BoothInfoManagement: React.FC = () => {
         }
     };
 
-    const formatPhoneNumber = (value: string) => {
-        const digits = value.replace(/\D/g, "");
-        if (digits.length <= 3) return digits;
-        if (digits.length <= 7) return `${digits.slice(0,3)}-${digits.slice(3)}`;
-        return `${digits.slice(0,3)}-${digits.slice(3,7)}-${digits.slice(7,11)}`;
-    };
-
-    const handleBoothFormChange = (field: keyof BoothUpdateData, value: any) => {
+    const handleBoothFormChange = (field: keyof BoothUpdateData, value: BoothUpdateData[keyof BoothUpdateData]) => {
         setEditData(prev => ({
             ...prev,
             [field]: value
         }));
-    };
-
-    const handleAdminFormChange = (field: keyof BoothAdminUpdateData, value: any) => {
-        setAdminData(prev => ({
-            ...prev,
-            [field]: value
-        }));
-    };
-
-    const handleAdminPhoneChange = (raw: string) => {
-        const formatted = formatPhoneNumber(raw);
-        setAdminData(prev => ({
-            ...prev,
-            contactNumber: formatted,
-        }));
-    };
-
-    const handleBannerChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0];
-        if (file) {
-            setBannerFile(file);
-            const previewUrl = URL.createObjectURL(file);
-            setBannerPreview(previewUrl);
-        }
     };
 
     const startEditBooth = (booth: BoothInfo) => {
@@ -265,8 +232,6 @@ const BoothInfoManagement: React.FC = () => {
             location: booth.location,
             boothExternalLinks: booth.boothExternalLinks
         });
-        setBannerFile(null);
-        setBannerPreview(null);
         clearAllFiles(); // 기존 업로드 상태 클리어
     };
 
@@ -284,14 +249,12 @@ const BoothInfoManagement: React.FC = () => {
         setEditingAdmin(null);
         setEditData({ boothTitle: '', boothDescription: '', startDate: '', endDate: '', location: '', boothExternalLinks: [] });
         setAdminData({ managerName: '', contactNumber: '', contactEmail: '' });
-        setBannerFile(null);
-        setBannerPreview(null);
         clearAllFiles(); // 업로드된 파일 상태 클리어
     };
 
     const saveBooth = async (boothId: number, eventId: number) => {
         try {
-            let tempFiles: any[] = [];
+            let tempFiles: FileUploadDto[] = [];
             
             // 배너 파일이 있으면 업로드 (useFileUpload 훅에서 관리되는 파일들 사용)
             const uploadDtos = getFileUploadDtos();
@@ -299,24 +262,6 @@ const BoothInfoManagement: React.FC = () => {
                 tempFiles = uploadDtos;
             }
             
-            // 기존 배너 파일 처리 (하위 호환성)
-            if (bannerFile) {
-                const bannerUploadResult = await uploadFile(bannerFile, `booth_banner_${Date.now()}`);
-                if (bannerUploadResult && bannerUploadResult.s3Key) {
-                    tempFiles.push({
-                        s3Key: bannerUploadResult.s3Key,
-                        originalFileName: bannerFile.name,
-                        fileType: bannerFile.type,
-                        fileSize: bannerFile.size,
-                        usage: 'banner'
-                    });
-                } else {
-                    console.error('파일 업로드 결과가 유효하지 않습니다:', bannerUploadResult);
-                    toast.error('파일 업로드에 실패했습니다. 다시 시도해주세요.');
-                    return;
-                }
-            }
-
             const updateData = {
                 ...editData,
                 ...(tempFiles.length > 0 && { tempFiles })
@@ -341,8 +286,6 @@ const BoothInfoManagement: React.FC = () => {
 
             toast.success('부스 정보가 성공적으로 수정되었습니다.');
             setEditingBooth(null);
-            setBannerFile(null);
-            setBannerPreview(null);
             clearAllFiles(); // 업로드된 파일 상태 클리어
             await fetchBoothInfo();
         } catch (error) {
@@ -723,7 +666,7 @@ const BoothInfoManagement: React.FC = () => {
                                                     </div>
                                                     <div className="md:col-span-2">
                                                         <label className="block text-sm font-medium text-gray-500">부스 설명</label>
-                                                        <div className="mt-1 text-gray-900 prose max-w-none" dangerouslySetInnerHTML={{ __html: booth.boothDescription || '설명이 없습니다' }}></div>
+                                                        <div className="mt-1 text-gray-900 prose max-w-none" dangerouslySetInnerHTML={{ __html: sanitizeHtml(booth.boothDescription || '설명이 없습니다') }}></div>
                                                     </div>
                                                     <div className="md:col-span-2">
                                                         <label className="block text-sm font-medium text-gray-500">대표 사이트/SNS</label>

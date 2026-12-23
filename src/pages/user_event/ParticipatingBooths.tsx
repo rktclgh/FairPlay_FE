@@ -7,6 +7,7 @@ import { useFileUpload } from "../../hooks/useFileUpload";
 import { getCdnImageUrl } from "../../lib/utils";
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
+import { sanitizeHtml } from "../../utils/sanitizeHtml";
 
 const BOOTH_IMAGE_FALLBACK_SRC = "/images/NoImage.png";
 
@@ -555,7 +556,7 @@ export const ParticipatingBooths: React.FC<ParticipatingBoothsProps> = ({ eventI
                             <h3 className="text-lg font-semibold text-gray-900 mb-4">부스 소개</h3>
                             <div 
                                 className="text-gray-700 leading-relaxed prose prose-sm max-w-none"
-                                dangerouslySetInnerHTML={{ __html: selectedBooth.boothDescription }}
+                                dangerouslySetInnerHTML={{ __html: sanitizeHtml(selectedBooth.boothDescription) }}
                             />
                         </div>
                     </div>

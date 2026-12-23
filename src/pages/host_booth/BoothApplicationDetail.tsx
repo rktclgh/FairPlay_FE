@@ -4,6 +4,7 @@ import { HostSideNav } from "../../components/HostSideNav";
 import { useParams, useNavigate } from "react-router-dom";
 import { getBoothApplicationDetails, updateApplicationStatus, updatePaymentStatus } from "../../api/boothApi";
 import { BoothApplication, BoothApplicationStatusUpdate, BoothPaymentStatusUpdate } from "../../types/booth";
+import { sanitizeHtml } from "../../utils/sanitizeHtml";
 
 export const BoothApplicationDetail = () => {
     const { eventId, id: applicationId } = useParams<{ eventId: string; id: string }>();
@@ -234,7 +235,7 @@ export const BoothApplicationDetail = () => {
                                 <label className="block text-sm font-medium text-gray-700 mb-1">부스 설명</label>
                                 <div 
                                     className="p-3 bg-gray-50 rounded-md prose prose-sm max-w-none"
-                                    dangerouslySetInnerHTML={{ __html: applicationDetail.boothDescription || '부스 설명이 없습니다.' }}
+                                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(applicationDetail.boothDescription || '부스 설명이 없습니다.') }}
                                 />
                             </div>
                             <div>
