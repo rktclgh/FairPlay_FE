@@ -138,6 +138,8 @@ export const MyPageInfo = () => {
                 setOldPassword("");
                 setNewPassword("");
                 alert(t('mypage.info.validation.passwordChangeSuccess'));
+                // 서버가 모든 세션을 폐기하므로 새로 로그인해야 한다.
+                window.location.href = "/login";
             } else {
                 setPasswordError(t('mypage.info.validation.incorrectOldPassword'));
             }

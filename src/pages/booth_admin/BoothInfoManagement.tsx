@@ -6,6 +6,7 @@ import { Edit3, Save, X } from 'lucide-react';
 import { useFileUpload } from '../../hooks/useFileUpload';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
+import { sanitizeHtml } from "../../utils/sanitizeHtml";
 
 interface BoothInfo {
     boothId: number;
@@ -723,7 +724,7 @@ const BoothInfoManagement: React.FC = () => {
                                                     </div>
                                                     <div className="md:col-span-2">
                                                         <label className="block text-sm font-medium text-gray-500">부스 설명</label>
-                                                        <div className="mt-1 text-gray-900 prose max-w-none" dangerouslySetInnerHTML={{ __html: booth.boothDescription || '설명이 없습니다' }}></div>
+                                                        <div className="mt-1 text-gray-900 prose max-w-none" dangerouslySetInnerHTML={{ __html: sanitizeHtml(booth.boothDescription || '설명이 없습니다') }}></div>
                                                     </div>
                                                     <div className="md:col-span-2">
                                                         <label className="block text-sm font-medium text-gray-500">대표 사이트/SNS</label>

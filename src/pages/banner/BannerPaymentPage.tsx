@@ -96,7 +96,8 @@ const BannerPaymentPage: React.FC = () => {
         merchant_uid: merchantUid,
         name: `배너 광고 - ${paymentInfo.title}`,
         amount: paymentInfo.totalAmount,
-        buyer_email: paymentInfo.applicantEmail,
+        // 서버가 마스킹한 주소는 결제사에 보내지 않는다.
+        buyer_email: paymentInfo.applicantEmail?.includes('*') ? undefined : paymentInfo.applicantEmail,
         buyer_name: paymentInfo.applicantName,
         m_redirect_url: `${window.location.origin}/banner/payment?applicationId=${paymentInfo.applicationId}&success=true`,
         popup: false

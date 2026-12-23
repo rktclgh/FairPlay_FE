@@ -130,7 +130,9 @@ export const AdminProfile = () => {
                 setShowPasswordChange(false);
                 setOldPassword("");
                 setNewPassword("");
-                alert("비밀번호가 성공적으로 변경되었습니다.");
+                alert("비밀번호가 성공적으로 변경되었습니다. 다시 로그인해 주세요.");
+                // 서버가 모든 세션을 폐기하므로 새로 로그인해야 한다.
+                window.location.href = "/login";
             } else {
                 setPasswordError("이전 비밀번호가 올바르지 않습니다.");
             }

@@ -7,6 +7,7 @@ import type {BoothDetailResponse, BoothUpdateRequest, BoothAdminRequest} from ".
 import { useFileUpload } from "../../hooks/useFileUpload";
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
+import { sanitizeHtml } from "../../utils/sanitizeHtml";
 
 
 const BoothParticipantDetail = () => {
@@ -512,7 +513,7 @@ const BoothParticipantDetail = () => {
                                 ) : (
                                     <div 
                                         className="w-full min-h-[150px] border-0 border-b border-[#0000001a] pl-0 pb-4 font-normal text-base bg-transparent outline-none text-left text-black font-medium leading-relaxed prose prose-sm max-w-none"
-                                        dangerouslySetInnerHTML={{ __html: detail.boothDescription || '부스 소개가 없습니다.' }}
+                                        dangerouslySetInnerHTML={{ __html: sanitizeHtml(detail.boothDescription || '부스 소개가 없습니다.') }}
                                     />
                                 )}
                             </div>

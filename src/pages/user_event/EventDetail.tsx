@@ -28,6 +28,7 @@ import {toast} from 'react-toastify';
 import NewLoader from "../../components/NewLoader";
 import {useScrollToTop} from "../../hooks/useScrollToTop";
 import HeartBox from "../../components/Heart";
+import { sanitizeHtml } from "../../utils/sanitizeHtml";
 
 const EVENT_IMAGE_FALLBACK_SRC = "/images/NoImage.png";
 
@@ -593,7 +594,7 @@ const EventDetail = (): JSX.Element => {
                             <div className="flex items-start gap-4">
                                 <span className="text-base text-[#00000099] font-semibold w-20 flex-shrink-0">소개</span>
                                 <div className="flex-1 text-base break-words"
-                                     dangerouslySetInnerHTML={{__html: eventData.bio}}/>
+                                     dangerouslySetInnerHTML={{__html: sanitizeHtml(eventData.bio)}}/>
                             </div>
 
                             <div className="flex flex-col lg:flex-row items-start gap-4">
@@ -1009,11 +1010,11 @@ const EventDetail = (): JSX.Element => {
                                 <h3 className="text-lg font-semibold text-[#212121] mb-4">
                                     {eventData.mainCategory === "공연" ? "공연 소개" : "행사 소개"}
                                 </h3>
-                                <div className="text-base mb-4" dangerouslySetInnerHTML={{__html: eventData.bio}}/>
+                                <div className="text-base mb-4" dangerouslySetInnerHTML={{__html: sanitizeHtml(eventData.bio)}}/>
 
                                 {eventData.content && (
                                     <div className="text-base mb-6"
-                                         dangerouslySetInnerHTML={{__html: eventData.content}}/>
+                                         dangerouslySetInnerHTML={{__html: sanitizeHtml(eventData.content)}}/>
                                 )}
 
                                 {/*<div className="bg-[#e7eaff] rounded-lg mt-8 p-4">*/}
@@ -1046,7 +1047,7 @@ const EventDetail = (): JSX.Element => {
                             <>
                                 {eventData.policy && (
                                     <div className="text-base mb-6"
-                                         dangerouslySetInnerHTML={{__html: eventData.policy}}/>
+                                         dangerouslySetInnerHTML={{__html: sanitizeHtml(eventData.policy)}}/>
                                 )}
                             </>
                         )}

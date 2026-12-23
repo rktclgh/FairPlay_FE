@@ -5,6 +5,7 @@ import {toast} from 'react-toastify';
 import paymentService from '../../services/paymentService';
 import {BoothAdminSideNav} from "../../components/BoothAdminSideNav";
 import {QrCode, Plus, Users, Clock, Edit} from 'lucide-react';
+import { sanitizeHtml } from "../../utils/sanitizeHtml";
 
 interface BoothExternalLink {
     displayText: string;
@@ -387,7 +388,7 @@ const BoothAdminDashboard: React.FC = () => {
                                                         <label className="block text-sm font-medium text-gray-500 mb-2">부스 설명</label>
                                                         <div 
                                                             className="text-gray-900 prose prose-sm max-w-none"
-                                                            dangerouslySetInnerHTML={{ __html: booth.boothDescription }}
+                                                            dangerouslySetInnerHTML={{ __html: sanitizeHtml(booth.boothDescription) }}
                                                         />
                                                     </div>
                                                 )}

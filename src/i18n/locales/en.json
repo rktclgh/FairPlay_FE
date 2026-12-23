@@ -384,7 +384,7 @@
       "validation": {
         "allFieldsRequired": "Please fill in all fields.",
         "passwordMinLength": "New password must be at least 8 characters.",
-        "passwordChangeSuccess": "Password has been successfully changed.",
+        "passwordChangeSuccess": "Password has been successfully changed. Please log in again.",
         "incorrectOldPassword": "Current password is incorrect.",
         "passwordChangeError": "An error occurred while changing the password."
       },
