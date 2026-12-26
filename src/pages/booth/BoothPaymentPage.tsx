@@ -37,7 +37,7 @@ const BoothPaymentPage: React.FC = () => {
     if (success === 'true') {
       toast.success('결제가 성공적으로 완료되었습니다!');
       // URL에서 success 파라미터 제거
-      const newUrl = new URL(window.location);
+      const newUrl = new URL(window.location.href);
       newUrl.searchParams.delete('success');
       window.history.replaceState({}, '', newUrl);
     }
