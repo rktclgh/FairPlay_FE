@@ -78,7 +78,8 @@ const BoothPaymentPage: React.FC = () => {
         merchant_uid: `booth_${Date.now()}`,
         name: `${paymentInfo.eventTitle} - ${paymentInfo.boothTitle}`,
         amount: paymentInfo.price,
-        buyer_email: paymentInfo.contactEmail,
+        // 서버가 마스킹한 주소는 결제사에 보내지 않는다.
+        buyer_email: paymentInfo.contactEmail?.includes('*') ? undefined : paymentInfo.contactEmail,
         buyer_name: paymentInfo.managerName,
         m_redirect_url: `${window.location.origin}/booth/payment?applicationId=${paymentInfo.applicationId}&success=true`,
         popup: false
