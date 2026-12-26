@@ -37,7 +37,7 @@ const BoothPaymentPage: React.FC = () => {
     if (success === 'true') {
       toast.success('결제가 성공적으로 완료되었습니다!');
       // URL에서 success 파라미터 제거
-      const newUrl = new URL(window.location);
+      const newUrl = new URL(window.location.href);
       newUrl.searchParams.delete('success');
       window.history.replaceState({}, '', newUrl);
     }
@@ -78,7 +78,8 @@ const BoothPaymentPage: React.FC = () => {
         merchant_uid: `booth_${Date.now()}`,
         name: `${paymentInfo.eventTitle} - ${paymentInfo.boothTitle}`,
         amount: paymentInfo.price,
-        buyer_email: paymentInfo.contactEmail,
+        // 서버가 마스킹한 주소는 결제사에 보내지 않는다.
+        buyer_email: paymentInfo.contactEmail?.includes('*') ? undefined : paymentInfo.contactEmail,
         buyer_name: paymentInfo.managerName,
         m_redirect_url: `${window.location.origin}/booth/payment?applicationId=${paymentInfo.applicationId}&success=true`,
         popup: false
