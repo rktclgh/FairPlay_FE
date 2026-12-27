@@ -14,11 +14,11 @@ type Notice = {
 const DUMMY_NOTICES: Notice[] = [
     {
         id: 1010,
-        title: 'FairPlay 정식 오픈 및 도메인 안내 (https://fair-play.ink)',
+        title: 'FairPlay 정식 오픈 및 도메인 안내 (https://fairplay.rktclgh.site)',
         createdAt: '2025-08-20',
         type: '공지',
         subType: '서비스 안내',
-        content: 'FairPlay가 정식 오픈했습니다. 브라우저 주소창에 https://fair-play.ink 를 입력해 접속해주세요.'
+        content: 'FairPlay가 정식 오픈했습니다. 브라우저 주소창에 https://fairplay.rktclgh.site 를 입력해 접속해주세요.'
     },
     {
         id: 1009,
@@ -75,8 +75,6 @@ const DUMMY_NOTICES: Notice[] = [
         content: '서비스 안정화를 위해 새벽 시간대 점검을 진행합니다.'
     },
 ];
-
-const pillClass = (t: Notice['type']) => t === '공지' ? 'bg-gray-100 text-gray-800' : 'bg-emerald-100 text-emerald-700';
 
 export default function Notices() {
     const [keyword, setKeyword] = useState('');

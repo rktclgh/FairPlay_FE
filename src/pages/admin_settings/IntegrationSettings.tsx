@@ -4,8 +4,8 @@ import { AdminSideNav } from "../../components/AdminSideNav";
 
 export const IntegrationSettings: React.FC = () => {
     // 도메인
-    const [baseDomain, setBaseDomain] = useState<string>("https://fair-play.ink/");
-    const [customSubdomain, setCustomSubdomain] = useState<string>("admin.fair-play.ink");
+    const [baseDomain, setBaseDomain] = useState<string>("https://fairplay.rktclgh.site/");
+    const [customSubdomain, setCustomSubdomain] = useState<string>("admin.fairplay.rktclgh.site");
 
     // 다국어
     const [langKo, setLangKo] = useState<boolean>(true);
@@ -23,7 +23,7 @@ export const IntegrationSettings: React.FC = () => {
     const [notifyNewEvent, setNotifyNewEvent] = useState<boolean>(false);
     const [notifyPayment, setNotifyPayment] = useState<boolean>(false);
     const [notifyDailyReport, setNotifyDailyReport] = useState<boolean>(false);
-    const [notifyEmail, setNotifyEmail] = useState<string>("admin@fair-play.ink");
+    const [notifyEmail, setNotifyEmail] = useState<string>("admin@fairplay.rktclgh.site");
 
     // 보안
     const [sessionTimeoutMin, setSessionTimeoutMin] = useState<number>(60);
@@ -68,7 +68,7 @@ export const IntegrationSettings: React.FC = () => {
                                     type="text"
                                     value={baseDomain}
                                     onChange={(e) => setBaseDomain(e.target.value)}
-                                    placeholder="https://fair-play.ink/"
+                                    placeholder="https://fairplay.rktclgh.site/"
                                     className="w-full px-3 py-2 border border-gray-300 rounded-[10px] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                                 />
                             </div>
@@ -78,7 +78,7 @@ export const IntegrationSettings: React.FC = () => {
                                     type="text"
                                     value={customSubdomain}
                                     onChange={(e) => setCustomSubdomain(e.target.value)}
-                                    placeholder="admin.fair-play.ink"
+                                    placeholder="admin.fairplay.rktclgh.site"
                                     className="w-full px-3 py-2 border border-gray-300 rounded-[10px] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                                 />
                             </div>
