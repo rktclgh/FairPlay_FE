@@ -21,7 +21,7 @@ const PrivacyPolicy: React.FC = () => {
                         <h2 className="font-bold text-black mt-4">3. 제3자 제공/처리위탁</h2>
                         <p>법령 또는 이용자 동의가 있는 경우에 한하여 제공됩니다. 처리위탁 시 수탁자, 위탁 업무, 보안 조치를 고지합니다.</p>
                         <h2 className="font-bold text-black mt-4">4. 이용자 권리</h2>
-                        <p>개인정보 열람/정정/삭제/처리정지 요청 및 동의 철회가 가능합니다. 고객센터 채팅 또는 support@fair-play.ink 로 문의하세요.</p>
+                        <p>개인정보 열람/정정/삭제/처리정지 요청 및 동의 철회가 가능합니다. 고객센터 채팅으로 문의하세요.</p>
                         <h2 className="font-bold text-black mt-4">5. 안전성 확보 조치</h2>
                         <p>암호화 저장, 접근통제, 2단계 인증(선택/관리자), 접속기록 보관, 침입방지 등 기술/관리적 보호조치 시행.</p>
                     </div>

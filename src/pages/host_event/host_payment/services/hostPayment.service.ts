@@ -8,7 +8,7 @@ import {
 } from '../types/payment.types';
 import authManager from "../../../../utils/auth";
 
-const API_BASE_URL = import.meta.env.VITE_BACKEND_BASE_URL || 'https://fair-play.ink';
+const API_BASE_URL = import.meta.env.VITE_BACKEND_BASE_URL || 'https://fairplay.rktclgh.site';
 
 // 검색 조건을 쿼리 파라미터로 변환 (eventName 제외)
 const buildQueryParams = (criteria: HostPaymentSearchCriteria): URLSearchParams => {
@@ -66,10 +66,10 @@ export const hostPaymentAPI = {
       }
 
       return await response.json();
-    } catch (error: any) {
+    } catch (error) {
       console.error('결제 목록 조회 실패:', error);
       throw new Error(
-        error.message || 
+        (error instanceof Error && error.message) || 
         '결제 목록을 조회하는 중 오류가 발생했습니다.'
       );
     }
@@ -89,10 +89,10 @@ export const hostPaymentAPI = {
       }
 
       return await response.json();
-    } catch (error: any) {
+    } catch (error) {
       console.error('결제 상세 조회 실패:', error);
       throw new Error(
-        error.message || 
+        (error instanceof Error && error.message) || 
         '결제 상세 정보를 조회하는 중 오류가 발생했습니다.'
       );
     }
@@ -113,10 +113,10 @@ export const hostPaymentAPI = {
       }
 
       return await response.json();
-    } catch (error: any) {
+    } catch (error) {
       console.error('결제 통계 조회 실패:', error);
       throw new Error(
-        error.message || 
+        (error instanceof Error && error.message) || 
         '결제 통계를 조회하는 중 오류가 발생했습니다.'
       );
     }
@@ -137,10 +137,10 @@ export const hostPaymentAPI = {
       }
 
       return await response.blob();
-    } catch (error: any) {
+    } catch (error) {
       console.error('엑셀 다운로드 실패:', error);
       throw new Error(
-        error.message || 
+        (error instanceof Error && error.message) || 
         '엑셀 파일을 다운로드하는 중 오류가 발생했습니다.'
       );
     }
@@ -164,10 +164,10 @@ export const hostPaymentAPI = {
       }
 
       return await response.json();
-    } catch (error: any) {
+    } catch (error) {
       console.error('환불 처리 실패:', error);
       throw new Error(
-        error.message || 
+        (error instanceof Error && error.message) || 
         '환불 처리 중 오류가 발생했습니다.'
       );
     }

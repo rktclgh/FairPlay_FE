@@ -8,7 +8,7 @@ export const getCdnImageUrl = (imagePath: string): string => {
   // const cdnBaseUrl = import.meta.env.VITE_CDN_BASE_URL || 'https://d3lmalqtze27ii.cloudfront.net';
   
   // EC2 Static 서빙 URL
-  const staticBaseUrl = import.meta.env.VITE_CDN_BASE_URL || 'https://fair-play.ink/uploads';
+  const staticBaseUrl = import.meta.env.VITE_CDN_BASE_URL || 'https://fairplay.rktclgh.site/uploads';
   const normalizedStaticBaseUrl = staticBaseUrl.replace(/\/+$/, '');
 
   const appendUploadKey = (path: string): string => {
@@ -59,5 +59,5 @@ export const getCdnImageUrl = (imagePath: string): string => {
  * API 기본 URL 반환
  */
 export const getApiBaseUrl = (): string => {
-  return import.meta.env.VITE_BACKEND_BASE_URL || 'https://fair-play.ink';
+  return import.meta.env.VITE_BACKEND_BASE_URL || 'https://fairplay.rktclgh.site';
 };

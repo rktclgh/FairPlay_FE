@@ -9,7 +9,7 @@
 [![Vite](https://img.shields.io/badge/Vite-5.4.19-646CFF.svg?logo=vite)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4.11-38B2AC.svg?logo=tailwind-css)](https://tailwindcss.com/)
 
-[**프로젝트 홈페이지**](https://fair-play.ink) | [**GitHub**](https://github.com/rktclgh/FairPlay_FE)
+[**프로젝트 홈페이지**](https://fairplay.rktclgh.site) | [**GitHub**](https://github.com/rktclgh/FairPlay_FE)
 
 </div>
 
@@ -44,7 +44,7 @@
 
 - **개발 기간**: 2024.04 - 2024.06 (3개월)
 - **팀 구성**: 백엔드 2명, 프론트엔드 2명, 디자이너 1명
-- **프로덕션 URL**: https://fair-play.ink
+- **프로덕션 URL**: https://fairplay.rktclgh.site
 
 ---
 

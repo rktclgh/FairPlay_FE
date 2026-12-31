@@ -410,7 +410,7 @@ export const ParticipatingBooths: React.FC<ParticipatingBoothsProps> = ({ eventI
             const applicationData = {
                 boothTitle: applicationForm.boothName,
                 boothDescription: applicationForm.description,
-                boothEmail: `${applicationForm.fairPlayEmail}@fair-play.ink`,
+                boothEmail: `${applicationForm.fairPlayEmail}@fairplay.rktclgh.site`,
                 managerName: applicationForm.representativeName,
                 contactEmail: applicationForm.contactEmail,
                 contactNumber: applicationForm.contactPhone.replace(/\D/g, ""),
@@ -913,7 +913,7 @@ export const ParticipatingBooths: React.FC<ParticipatingBoothsProps> = ({ eventI
                                     <label className="block text-sm font-medium text-gray-700 mb-2">
                                         이메일 <span className="text-red-500">*</span>
                                     </label>
-                                    <div className="flex items-center gap-2">
+                                    <div className="flex flex-wrap items-center gap-2">
                                         <input
                                             type="text"
                                             value={applicationForm.fairPlayEmail}
@@ -923,7 +923,7 @@ export const ParticipatingBooths: React.FC<ParticipatingBoothsProps> = ({ eventI
                                             required
                                         />
                                         <span className="text-gray-600 font-medium">
-                                            @fair-play.ink
+                                            @fairplay.rktclgh.site
                                         </span>
                                     </div>
                                 </div>

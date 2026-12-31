@@ -10,6 +10,7 @@ import { useScrollToTop } from "../hooks/useScrollToTop";
 
 declare global {
     interface Window {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         kakao: any;
     }
 }
@@ -55,7 +56,6 @@ export const RegisterEvent = () => {
 
     // 파일 업로드 훅 사용
     const {
-        uploadedFiles,
         isUploading,
         uploadFile,
         removeFile,
@@ -332,7 +332,7 @@ export const RegisterEvent = () => {
 
             // API 요청 데이터 구성
             const requestData: EventApplyRequestDto = {
-                eventEmail: `${formData.email}@fair-play.ink`,
+                eventEmail: `${formData.email}@fairplay.rktclgh.site`,
                 businessNumber: formData.businessNumber,
                 businessName: formData.businessName,
                 businessDate: businessDateForBackend, // YYYY-MM-DD 형식으로 전송
@@ -1009,7 +1009,7 @@ export const RegisterEvent = () => {
                                             className="w-full md:w-[200px] h-[48px] border border-gray-300 rounded-lg px-3 font-normal text-base outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
                                         />
                                         <span className="text-gray-600 font-medium">
-                                            @fair-play.ink
+                                            @fairplay.rktclgh.site
                                         </span>
                                     </div>
                                 </div>

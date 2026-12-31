@@ -35,7 +35,7 @@ export const uploadAPI = {
      * @returns 다운로드 URL
      */
     getDownloadUrl: (key: string): string => {
-        const baseUrl = import.meta.env.VITE_BACKEND_BASE_URL || 'https://fair-play.ink';
+        const baseUrl = import.meta.env.VITE_BACKEND_BASE_URL || 'https://fairplay.rktclgh.site';
         return `${baseUrl}/api/uploads/download?key=${encodeURIComponent(key)}`;
     },
 
